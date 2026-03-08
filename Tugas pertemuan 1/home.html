@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewelry Gitcha - Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">Jewelry Gitcha</div>
+
+    <div class="nav-menu">
+        <a href="#">Collection</a>
+        <a href="#">Our Company</a>
+        <a href="#">Customer Care</a>
+        <a href="index.html">Logout</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+    <h1>Crafted to Shine Forever</h1>
+    <p>Exclusive fine jewelry designed with precision and elegance.</p>
+</section>
+
+<section class="products">
+    <h2>Our Collection</h2>
+
+    <div class="product-grid">
+
+        <div class="product-card" onclick="openModal(this)">
+            <img src="assets/ring.jpg" alt="Ring">
+            <h3>Diamond Ring</h3>
+            <p class="price">Rp 2.500.000</p>
+            <p class="desc"> An elegant diamond ring set in premium 18K gold, designed to radiate brilliance from every angle.
+</p>
+        </div>
+
+        <div class="product-card" onclick="openModal(this)">
+            <img src="assets/necklace.jpg" alt="Necklace">
+            <h3>Luxury Necklace</h3>
+            <p class="price">Rp 3.200.000</p>
+            <p class="desc"> Crafted with genuine natural diamonds, this necklace features a refined setting that enhances the stone’s clarity and brilliance.
+</p>
+        </div>
+
+        <div class="product-card" onclick="openModal(this)">
+            <img src="assets/bracelet.jpg" alt="Bracelet">
+            <h3>Elegant Bracelet</h3>
+            <p class="price">Rp 2.100.000</p>
+            <p class="desc"> A delicate bracelet crafted in high-quality sterling silver, adorned with rare pink diamonds at create a soft yet captivating sparkle.
+</p>
+        </div>
+
+      <div class="product-card" onclick="openModal(this)">
+            <img src="assets/earrings.jpg" alt="Earrings">
+            <h3>Diamond Earrings</h3>
+            <p class="price">Rp 1.800.000</p>
+            <p class="desc"> These heart-shaped diamond earrings combine romance and brilliance in a refined design.
+</p>
+        </div>
+
+       <div class="product-card" onclick="openModal(this)">
+            <img src="assets/oneset.jpg" alt="One Set">
+            <h3>Exclusive One Set</h3>
+            <p class="price">Rp 6.800.000</p>
+            <p class="desc"> A complete luxury diamond set featuring a necklace, bracelet, earrings, and ring perfectly matched to create a harmonious and sophisticated look.
+</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact-section">
+    <h2>Contact Us</h2>
+
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h3>Jewelry Gitcha</h3>
+            <p><strong>Address:</strong> Jl. Wijaya Selatan No. 18, Kebayoran Baru, South Jakarta 12160, Indonesia</p>
+            <p><strong>Email:</strong> customercare@jewelrygitcha.com</p>
+            <p><strong>Phone:</strong> +62 812 8899 7766</p>
+            <p><strong>Customer Service Hours:</strong> Monday – Saturday, 10 AM – 8 PM</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+<div id="productDetail">
+    <img id="modalImg" src="" alt="">
+    <h2 id="modalTitle"></h2>
+    <p id="modalPrice"></p>
+    <p id="modalDesc"></p>
+
+    <button class="purchase-btn" onclick="showCheckout()">
+        Purchase
+    </button>
+</div>
+
+<div id="checkoutSection" style="display:none;">
+    <h2>Checkout</h2>
+
+    <label>Full Name</label>
+    <input type="text" placeholder="Your name">
+
+    <label>Address</label>
+    <textarea placeholder="Your full address"></textarea>
+
+    <label>Payment Method</label>
+    <select>
+        <option>Bank Transfer</option>
+        <option>Credit Card</option>
+        <option>E-Wallet</option>
+    </select>
+
+    <h3 id="totalPrice"></h3>
+
+    <button class="purchase-btn">Confirm Payment</button>
+</div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Jewelry Gitcha. All Rights Reserved.</p>
+</footer>
+<script>
+document.querySelector(".close").onclick = function() {
+    document.getElementById("productModal").classList.remove("show");
+    document.body.classList.remove("blur");
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById("productModal");
+    if (e.target == modal) {
+        modal.classList.remove("show");
+        document.body.classList.remove("blur");
+    }
+}
+</script>
+<script>
+function openModal(card) {
+    document.getElementById("productModal").style.display = "flex";
+
+    document.getElementById("modalImg").src =
+        card.querySelector("img").src;
+
+    document.getElementById("modalTitle").innerText =
+        card.querySelector("h3").innerText;
+
+    document.getElementById("modalPrice").innerText =
+        card.querySelector(".price").innerText;
+
+    document.getElementById("modalDesc").innerText =
+        card.querySelector(".desc").innerText;
+
+    document.body.classList.add("blur");
+
+    document.getElementById("productDetail").style.display = "block";
+    document.getElementById("checkoutSection").style.display = "none";
+}
+
+function closeModal() {
+    document.getElementById("productModal").style.display = "none";
+    document.body.classList.remove("blur");
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById("productModal");
+    if (e.target == modal) {
+        closeModal();
+    }
+}
+
+function showCheckout() {
+    document.getElementById("productDetail").style.display = "none";
+    document.getElementById("checkoutSection").style.display = "block";
+
+    let price = document.getElementById("modalPrice").innerText;
+    document.getElementById("totalPrice").innerText = "Total: " + price;
+}
+</script>
+</body>
+</html>

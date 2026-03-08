@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Praktikum PBW Pertemuan 3</title>
+
+<style>
+
+.container-normal{
+    border:2px solid black;
+    padding:10px;
+}
+
+.box{
+    width:100px;
+    height:100px;
+    background:lightblue;
+    margin:10px;
+}
+
+.container-flex{
+    display:flex;
+    border:2px solid black;
+    padding:10px;
+}
+
+.box-flex{
+    width:100px;
+    height:100px;
+    background:orange;
+    margin:10px;
+}
+
+.container-direction{
+    display:flex;
+    flex-direction:column;
+    border:2px solid black;
+}
+
+.container-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    border:2px solid black;
+}
+
+.box1{order:3;}
+.box2{order:1;}
+.box3{order:2;}
+
+.container-grow{
+    display:flex;
+}
+
+.grow1{
+    flex-grow:1;
+    background:lightgreen;
+}
+
+.grow2{
+    flex-grow:2;
+    background:lightcoral;
+}
+
+.container-justify{
+    display:flex;
+    justify-content:space-between;
+    border:2px solid black;
+}
+
+.container-align{
+    display:flex;
+    align-items:center;
+    height:200px;
+    border:2px solid black;
+}
+
+.container-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:10px;
+}
+
+.grid-box{
+    background:lightblue;
+    padding:20px;
+    text-align:center;
+}
+
+@media (max-width:600px){
+
+.container-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Praktikum PBW Pertemuan 3</h1>
+
+<h2>1. Normal Flow</h2>
+<div class="container-normal">
+<div class="box"></div>
+<div class="box"></div>
+<div class="box"></div>
+</div>
+
+
+<h2>2. Flexbox</h2>
+<div class="container-flex">
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+</div>
+
+
+<h2>3. Flex Direction</h2>
+<div class="container-direction">
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+</div>
+
+
+<h2>4. Flex Wrap</h2>
+<div class="container-wrap">
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+</div>
+
+
+<h2>5. Order</h2>
+<div class="container-flex">
+<div class="box-flex box1">1</div>
+<div class="box-flex box2">2</div>
+<div class="box-flex box3">3</div>
+</div>
+
+
+<h2>6. Flex Grow</h2>
+<div class="container-grow">
+<div class="grow1">1</div>
+<div class="grow2">2</div>
+</div>
+
+
+<h2>7. Justify Content</h2>
+<div class="container-justify">
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+</div>
+
+
+<h2>8. Align Items</h2>
+<div class="container-align">
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+<div class="box-flex"></div>
+</div>
+
+
+<h2>9. CSS Grid</h2>
+<div class="container-grid">
+<div class="grid-box">1</div>
+<div class="grid-box">2</div>
+<div class="grid-box">3</div>
+<div class="grid-box">4</div>
+<div class="grid-box">5</div>
+<div class="grid-box">6</div>
+</div>
+
+</body>
+</html>
